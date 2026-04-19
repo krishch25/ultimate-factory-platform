@@ -1,0 +1,70 @@
+[project]
+name = "ultimate-factory"
+version = "0.1.0"
+description = "Agentic AI Software Factory — A platform where AI agent teams build AI applications"
+requires-python = ">=3.11"
+dependencies = [
+    # --- LLM Providers ---
+    "anthropic>=0.42.0",
+    "openai>=1.58.0",
+    "google-genai>=1.0.0",
+    "langchain>=0.3.1",
+    "langchain-openai>=0.2.1",
+    "langchain-anthropic>=0.3.0",
+    "langchain-google-genai>=2.0.0",
+    "langgraph>=0.2.34",
+    "litellm>=1.50.0",
+
+    # --- Vector DB & Embeddings ---
+    "chromadb>=0.5.11",
+    "sentence-transformers>=2.2.0",
+
+    # --- Database ---
+    "supabase>=2.9.1",
+    "sqlalchemy>=2.0.36",
+    "alembic>=1.13.3",
+
+    # --- Web Framework ---
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.6",
+    "websockets>=13.0",
+
+    # --- Execution & Sandboxing ---
+    "docker>=7.1.0",
+
+    # --- Data Processing ---
+    "pandas>=2.2.3",
+    "openpyxl>=3.1.5",
+
+    # --- Observability ---
+    "structlog>=24.0.0",
+
+    # --- Utilities ---
+    "pydantic>=2.9.2",
+    "pydantic-settings>=2.6.1",
+    "python-dotenv>=1.0.1",
+    "httpx>=0.27.0",
+    "pyyaml>=6.0.1",
+    "rich>=13.9.0",
+    "tenacity>=9.0.0",
+    "tiktoken>=0.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.7.0",
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["platform/tests"]
